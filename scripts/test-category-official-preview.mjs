@@ -80,7 +80,7 @@ try {
       userAgent: "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
       isMobile: true, hasTouch: true, deviceScaleFactor: 2,
     });
-    await context.addInitScript(installFixture, { theme: "dark", titles: allTitles });
+    await context.addInitScript(installFixture, { theme: "dark", titles: allTitles, finished: allTitles.map((_, index) => index % 3 === 0) });
     await context.addInitScript(({ catalog, ranges, postTitles }) => {
       const original = window.__TAURI_INTERNALS__.invoke;
       window.__TAURI_INTERNALS__.invoke = async (command, args = {}) => {
@@ -160,6 +160,13 @@ try {
       const postSection = page.locator('section[aria-label="图文帖子"]');
       assert.equal(await postSection.count(), 0, "default post shelf folded into blog");
       assert.equal(await page.getByText("4 个频道", { exact: true }).count(), 1, "channel count excludes posts");
+      const originalSection = page.locator('section[aria-label="原创频道"]');
+      const episodeLabels = await originalSection.locator(".ios-poster-ep").allInnerTexts();
+      assert.equal(episodeLabels[0].trim(), "全 24 集", "finished card shows the total episode count");
+      assert.equal(episodeLabels[1].trim(), "更新至 24 集", "ongoing card shows the update progress");
+      const viewLabels = await originalSection.locator(".ios-poster-views").allInnerTexts();
+      assert.equal(viewLabels.length, 6, "every video card shows the play count");
+      assert.ok(viewLabels.every(text => text.trim() === "28.6万"), `video cards show formatted play counts: ${JSON.stringify(viewLabels)}`);
       const links = page.locator(".ios-category-entry-grid .ios-collection-link");
       const linkLabels = await links.allInnerTexts();
       assert.deepEqual(linkLabels.map(text => text.trim()), ["AI短剧", "AI漫剧", "博客", "专题", "标签", "作者"], "two primary shortcuts above four compact utilities");
@@ -174,7 +181,7 @@ try {
       assert.equal(await page.getByText("最近上新", { exact: true }).count(), 1, "最近上新 remains as a channel");
       assert.equal(await page.getByText("热门推荐", { exact: true }).count(), 0, "old top shortcut removed");
       assert.equal(await page.getByText("旧帖子", { exact: true }).count(), 0, "legacy gossip channel removed");
-      report.checks.push("official four-section layout", "6/6/10/10 preview counts", "more labels", "two primary shortcuts above four compact utilities", "blog shortcut enters posts", "default post shelf removed");
+      report.checks.push("official four-section layout", "6/6/10/10 preview counts", "more labels", "two primary shortcuts above four compact utilities", "blog shortcut enters posts", "default post shelf removed", "episode totals and update progress", "play counts on every video card");
     }
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 420) {

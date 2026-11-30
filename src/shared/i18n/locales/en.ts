@@ -523,7 +523,6 @@ const en: Record<string, string> = {
   "热搜榜暂不可用。": "Trending searches unavailable.",
   "热播": "Hot",
   "热播榜": "Top Hits",
-  "热门推荐": "Popular",
   "热门题材": "Popular Genres",
   "热门题材均已屏蔽，可在内容偏好中调整": "All popular genres are blocked; adjust in Content Preferences",
   "热门标签": "Popular Tags",

@@ -167,6 +167,8 @@ pub struct CatalogPreview {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub more_cate: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub more_name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub more_kind: Option<String>,
 }
 
@@ -467,6 +469,7 @@ pub fn validate_package(pkg: &SourcePackage) -> Result<(), String> {
                     ("cate", preview.cate.as_deref()),
                     ("moreLabel", preview.more_label.as_deref()),
                     ("moreCate", preview.more_cate.as_deref()),
+                    ("moreName", preview.more_name.as_deref()),
                 ] {
                     if let Some(value) = value {
                         let trimmed = value.trim();

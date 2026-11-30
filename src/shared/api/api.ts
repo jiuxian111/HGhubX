@@ -391,6 +391,7 @@ export type CatalogPreview = {
   cate?: string;
   moreLabel?: string;
   moreCate?: string;
+  moreName?: string;
   moreKind?: "channel" | "ranks";
 };
 

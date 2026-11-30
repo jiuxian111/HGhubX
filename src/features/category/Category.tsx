@@ -292,7 +292,7 @@ export default function Category({ wide, active }: { wide: boolean; active: bool
                 allLabel={c.preview?.moreLabel}
                 onOpenAll={() => c.preview?.moreKind === "ranks"
                   ? push({ kind: "ranks" })
-                  : push({ kind: "channel", cate: c.preview?.moreCate?.trim() || c.id, name: previewMoreName(c.preview?.moreCate, c.label) })} />
+                  : push({ kind: "channel", cate: c.preview?.moreCate?.trim() || c.id, name: c.preview?.moreName?.trim() || c.label })} />
               <FilteredContent items={list} scopeKey={c.id}>{visible => <ShelfRow label={tr("{0}影片预览", c.label)}>
                 {visible.map((v) => (
                   <RowCard key={v.id} v={v} onOpen={() => push({ kind: "feed", videoIds: visible.map((x) => x.id), index: visible.findIndex((x) => x.id === v.id), title: c.label })} />
@@ -332,11 +332,6 @@ function PreviewStatus({ name, loading, error, onRetry }: { name: string; loadin
 }
 
 /* ================= 频道详情页 ================= */
-/** Legacy route labels keep the official page title when a preview points at a merged channel. */
-function previewMoreName(cate: string | undefined, fallback: string): string {
-  return cate?.trim() === "recommend" ? tr("热门推荐") : fallback;
-}
-
 function sortLabel(sort: string): string {
   if (sort === "latest" || sort === "new") return tr("最近更新");
   if (sort === "hot" || sort === "hot_window") return tr("当前热播");

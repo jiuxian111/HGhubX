@@ -47,7 +47,7 @@ const afterCatalog = {
   ],
   channels: [
     { id: "originals", label: "原创频道", icon: "award", sorts: ["全部", "分类一", "分类二"], preview: { cate: "home-original", limit: 20, moreLabel: "查看全部", moreCate: "originals" } },
-    { id: "featured", label: "精选推荐", icon: "star", preview: { cate: "home-featured", limit: 20, moreLabel: "更多推荐", moreCate: "recommend" } },
+    { id: "featured", label: "精选推荐", icon: "star", preview: { cate: "home-featured", limit: 20, moreLabel: "更多推荐", moreCate: "recommend", moreName: "热门推荐" } },
     { id: "newest", label: "最近上新", icon: "clock", preview: { cate: "home-newest", limit: 20, moreLabel: "全部上新", moreCate: "newest" } },
     { id: "hot", label: "热播短剧", icon: "flame", preview: { cate: "home-hot", limit: 20, moreLabel: "更多热播", moreKind: "ranks" } },
   ],

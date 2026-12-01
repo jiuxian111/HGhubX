@@ -78,6 +78,7 @@ Windows / macOS / Linux / Android / iOS · iOS 圆角与玻璃材质 · 沉浸�
 
 [PolyForm Noncommercial License 1.0.0](LICENSE) —— **仅限非商业用途**。
 
-- **允许**：个人学习、研究、自用、爱好项目，以及在非营利组织内部使用；可以自由修改、二次开发。
-- **禁止**：任何商业用途。包括但不限于打包出售、接入付费/会员/广告变现、作为收费服务或商业产品的一部分分发。
-- **保留声明**：分发本项目或其修改版时，必须附带本许可证全文（或上面的链接）以及 `Required Notice` 声明行。
+视频源
+hghubx://import?url=https://fastly.jsdelivr.net/npm/hghg-src@latest/hg.json
+https://raw.githubusercontent.com/666zmy/MoonTV/refs/heads/main/config.json
+https://pz.v88.qzz.io?format=2
